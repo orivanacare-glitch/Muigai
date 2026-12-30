@@ -836,11 +836,15 @@ def get_poems():
 # ==========================================================
 
 @app.route("/health")
+@app.route("/health/")
+@app.route("/healthz")
 def health_check():
-    return jsonify({
+    response = jsonify({
         "status": "healthy",
         "service": "muigai-experience"
     })
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 # ==========================================================

@@ -354,7 +354,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 } else {
 
-                    continueText.textContent = "Continue to the next poem";
+                    continueText.textContent = "Next heart";
 
                 }
 
