@@ -1,0 +1,2005 @@
+
+/* =====================================================
+   MUIGAI EXPERIENCE
+   Main visual stylesheet
+===================================================== */
+
+:root {
+    --background: #100e12;
+    --wine: #542a3c;
+    --rose: #c18a9c;
+    --champagne: #dfc6a4;
+    --cream: #f4eae5;
+    --muted: #c5b6b4;
+
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+    --script: 'Great Vibes', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--cream);
+    font-family: var(--sans);
+    overflow-x: hidden;
+}
+
+.site-credit {
+    position: fixed;
+    left: 50%;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transform: translateX(-50%);
+
+    color: rgba(244,234,229,0.62);
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+.site-credit span:first-child,
+.site-credit span:last-child {
+    color: var(--rose);
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+#backgroundImage {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #35212c,
+            #100e12 75%
+        );
+
+    background-position: center;
+    background-size: cover;
+
+    transform: scale(1.03);
+
+    transition:
+        background-image 1s ease,
+        transform 2s ease;
+}
+
+#backgroundImage.has-photo {
+    animation: backgroundReveal 2s ease forwards;
+}
+
+@keyframes backgroundReveal {
+    from {
+        transform: scale(1.12);
+    }
+
+    to {
+        transform: scale(1.03);
+    }
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(12, 9, 13, 0.76),
+            rgba(24, 13, 20, 0.68),
+            rgba(10, 10, 15, 0.86)
+        );
+
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   AMBIENT LIGHT
+===================================================== */
+
+.ambient-glow {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+
+    border-radius: 50%;
+
+    filter: blur(110px);
+    opacity: 0.19;
+
+    pointer-events: none;
+    z-index: -2;
+
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: #a64d70;
+    top: -120px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #9c7755;
+    bottom: -160px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(80px, 60px);
+    }
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+
+    color: rgba(230, 194, 180, 0.45);
+
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   SCREEN MANAGEMENT
+===================================================== */
+
+.screen {
+    position: relative;
+
+    display: none;
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 30px 20px;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenEnter 1s ease both;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   GLASS MORPHISM
+===================================================== */
+
+.glass {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.12),
+            rgba(255,255,255,0.035)
+        );
+
+    border: 1px solid rgba(255,255,255,0.19);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+
+/* =====================================================
+   LANDING PAGE
+===================================================== */
+
+#landingPage {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+
+    padding-bottom: 34px;
+}
+
+.landing-top,
+.landing-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: min(100%, 1050px);
+}
+
+.top-label,
+.landing-bottom {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--champagne);
+}
+
+.top-line {
+    width: 80px;
+    height: 1px;
+    background: rgba(223,198,164,0.5);
+}
+
+.landing-card {
+    position: relative;
+
+    width: min(100%, 580px);
+
+    padding: 34px 45px;
+
+    text-align: center;
+
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.landing-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(223,198,164,0.12),
+            transparent 55%
+        );
+
+    pointer-events: none;
+}
+
+.landing-symbol,
+.final-symbol {
+    color: var(--champagne);
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.eyebrow {
+    color: var(--champagne);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-bottom: 14px;
+}
+
+.landing-title {
+    font-family: var(--serif);
+
+    font-weight: 300;
+
+    font-size: clamp(48px, 8vw, 68px);
+
+    line-height: 0.95;
+}
+
+.landing-title span,
+.final-title span {
+    display: block;
+
+    font-family: var(--script);
+
+    color: var(--champagne);
+
+    font-size: 1.05em;
+
+    margin-top: 12px;
+}
+
+.decorative-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    margin: 20px 0;
+}
+
+.decorative-line span {
+    width: 65px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--champagne)
+    );
+}
+
+.decorative-line span:last-child {
+    transform: rotate(180deg);
+}
+
+.decorative-line i {
+    color: var(--champagne);
+    font-style: normal;
+}
+
+.landing-description {
+    font-family: var(--serif);
+
+    font-size: 23px;
+    line-height: 1.5;
+
+    color: var(--cream);
+
+    max-width: 440px;
+    margin: auto;
+}
+
+.landing-message {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 2;
+
+    max-width: 390px;
+
+    margin: 16px auto 22px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.primary-button,
+.continue-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+
+    padding: 16px 28px;
+
+    background: linear-gradient(
+        120deg,
+        #c4a47d,
+        #e4cdb1
+    );
+
+    border: none;
+    border-radius: 40px;
+
+    color: #241b1d;
+
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: 0.35s ease;
+}
+
+.primary-button:hover,
+.continue-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 35px rgba(223,198,164,0.22);
+}
+
+.button-arrow {
+    font-size: 18px;
+}
+
+.landing-footer {
+    color: rgba(244,234,229,0.55);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    margin-top: 30px;
+}
+
+.landing-bottom {
+    justify-content: center;
+    gap: 18px;
+
+    opacity: 0.7;
+}
+
+@media (max-height: 820px) {
+    #landingPage {
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .landing-card {
+        padding: 24px 35px;
+    }
+
+    .landing-symbol {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .eyebrow {
+        margin-bottom: 10px;
+    }
+
+    .landing-title {
+        font-size: clamp(44px, 7vw, 58px);
+    }
+
+    .decorative-line {
+        margin: 14px 0;
+    }
+
+    .landing-description {
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    .landing-message {
+        line-height: 1.65;
+        margin: 12px auto 16px;
+    }
+
+    .landing-footer {
+        margin-top: 18px;
+    }
+}
+
+@media (max-height: 620px) {
+    #landingPage {
+        padding: 8px 15px;
+    }
+
+    .landing-top {
+        display: none;
+    }
+
+    .landing-bottom {
+        display: none;
+    }
+
+    .landing-card {
+        padding: 18px 28px;
+    }
+
+    .landing-symbol,
+    .eyebrow {
+        display: none;
+    }
+
+    .landing-title {
+        font-size: 42px;
+    }
+
+    .landing-title span {
+        margin-top: 6px;
+    }
+
+    .decorative-line {
+        margin: 10px 0;
+    }
+
+    .landing-description {
+        font-size: 18px;
+    }
+
+    .landing-message {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 10px auto 14px;
+    }
+
+    .primary-button {
+        padding: 13px 24px;
+    }
+
+    .landing-footer {
+        margin-top: 12px;
+        font-size: 8px;
+    }
+}
+
+.bottom-heart {
+    color: var(--rose);
+    font-size: 18px;
+}
+
+
+/* =====================================================
+   POEM READING PAGE
+===================================================== */
+
+#poemPage {
+    flex-direction: column;
+    align-items: center;
+
+    padding: 0 20px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+
+    padding-bottom: 26px;
+}
+
+.reading-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: min(100%, 1050px);
+
+    height: 80px;
+
+    position: relative;
+}
+
+.reading-header::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(92%, 900px);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(223,198,164,0.18),
+        rgba(223,198,164,0.72),
+        rgba(223,198,164,0.18),
+        transparent
+    );
+}
+
+.reading-header::before {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    transform: translateX(-50%);
+    color: var(--champagne);
+    font-size: 9px;
+    text-shadow: 0 0 12px rgba(223,198,164,0.7);
+    background: #171016;
+    width: 18px;
+    text-align: center;
+    z-index: 1;
+}
+
+.minimal-button,
+.previous-button {
+    background: transparent;
+    border: none;
+
+    color: var(--cream);
+
+    cursor: pointer;
+
+    font-family: var(--sans);
+    font-size: 11px;
+}
+
+.minimal-button span {
+    letter-spacing: 2px;
+    margin-left: 5px;
+}
+
+.minimal-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(223,198,164,0.22);
+    border-radius: 999px;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(223,198,164,0.08),
+            rgba(193,138,156,0.06)
+        );
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.minimal-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(223,198,164,0.55);
+    box-shadow:
+        0 8px 26px rgba(223,198,164,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.minimal-button .home-heart {
+    margin: 0;
+    color: var(--rose);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.minimal-button .home-label {
+    margin: 0;
+    font-size: 9px;
+}
+
+.reading-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--champagne);
+}
+
+.brand-ornament {
+    font-size: 8px;
+    opacity: 0.7;
+    animation: ornamentGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes ornamentGlow {
+    to {
+        opacity: 1;
+        transform: rotate(18deg) scale(1.15);
+        text-shadow: 0 0 12px rgba(223,198,164,0.7);
+    }
+}
+
+.progress-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--champagne);
+    letter-spacing: 2px;
+}
+
+.progress-label i {
+    font-style: normal;
+    color: rgba(223,198,164,0.4);
+}
+
+.progress-track {
+    width: min(100%, 1050px);
+    height: 3px;
+    position: relative;
+    border-radius: 999px;
+    overflow: visible;
+
+    background: rgba(255,255,255,0.06);
+}
+
+.progress-track::after {
+    content: "";
+    position: absolute;
+    inset: -2px 0;
+    border-radius: inherit;
+    box-shadow: 0 0 18px rgba(223,198,164,0.08);
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+
+    background: var(--champagne);
+    background: linear-gradient(
+        90deg,
+        var(--rose),
+        var(--champagne)
+    );
+    box-shadow:
+        0 0 12px rgba(223,198,164,0.45),
+        0 0 26px rgba(193,138,156,0.18);
+
+    transition: width 0.5s ease;
+}
+
+#progressBar::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translateY(-50%) rotate(45deg);
+    border: 1px solid rgba(255,255,255,0.45);
+    background: var(--champagne);
+    box-shadow:
+        0 0 10px rgba(223,198,164,0.55),
+        0 0 22px rgba(193,138,156,0.35);
+}
+
+
+/* =====================================================
+   POEM CONTAINER
+===================================================== */
+
+.poem-container {
+    width: min(100%, 760px);
+
+    margin: auto;
+
+    padding: 12px 20px 12px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+}
+
+.poem-number {
+    font-family: var(--serif);
+
+    color: var(--champagne);
+
+    font-size: 18px;
+    letter-spacing: 5px;
+}
+
+.poem-intro {
+    font-family: var(--script);
+
+    font-size: 27px;
+    color: var(--rose);
+
+    margin: 8px 0;
+    line-height: 1.25;
+}
+
+.poem-title {
+    font-family: var(--serif);
+
+    font-size: clamp(38px, 7vw, 64px);
+
+    line-height: 1;
+    font-weight: 400;
+
+    color: var(--cream);
+}
+
+.poem-subtitle {
+    font-family: var(--serif);
+
+    font-size: 20px;
+
+    color: var(--muted);
+
+    margin-top: 6px;
+
+    font-style: italic;
+}
+
+.poem-divider {
+    margin: 10px auto;
+
+    color: var(--champagne);
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   INDIVIDUAL POEM PASSAGE
+===================================================== */
+
+.poem-content {
+    min-height: 0;
+    flex: 0 0 auto;
+    overflow: visible;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    justify-content: center;
+    align-items: center;
+
+    padding: 6px 15px;
+
+    transition:
+        opacity 0.38s ease,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.38s ease;
+}
+
+.poem-paragraph {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 7px;
+}
+
+.poem-paragraph.passage-left {
+    grid-column: 1;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.poem-paragraph.passage-right {
+    grid-column: 3;
+    text-align: right;
+    align-items: flex-end;
+}
+
+.poem-paragraph.passage-left p,
+.poem-paragraph.passage-right p {
+    width: 100%;
+}
+
+.poem-paragraph.passage-right p.emphasis {
+    text-align: right;
+}
+
+.poem-paragraph.passage-left {
+    animation: passageEnterLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.poem-paragraph.passage-right {
+    animation: passageEnterRight 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.passage-separator {
+    grid-column: 2;
+    height: 88%;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--champagne);
+    opacity: 0.75;
+}
+
+.passage-separator span {
+    width: 1px;
+    flex: 1;
+    max-height: 120px;
+    background: linear-gradient(
+        transparent,
+        rgba(223,198,164,0.75),
+        transparent
+    );
+}
+
+.passage-separator i {
+    font-size: 12px;
+    font-style: normal;
+    text-shadow: 0 0 18px rgba(223,198,164,0.65);
+}
+
+@keyframes passageEnterLeft {
+    from {
+        opacity: 0;
+        transform: translate3d(-28px, 12px, 0);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes passageEnterRight {
+    from {
+        opacity: 0;
+        transform: translate3d(28px, 12px, 0);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+.poem-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+.poem-content p {
+    font-family: var(--serif);
+
+    font-size: clamp(16px, 2.7vw, 21px);
+
+    font-weight: 400;
+
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    word-spacing: 0.05em;
+
+    color: var(--cream);
+
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.poem-content p.empty-line {
+    height: 5px;
+}
+
+.poem-content p.emphasis {
+    color: var(--champagne);
+    font-style: italic;
+}
+
+.poem-content.fade-out {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(7px);
+}
+
+.poem-content.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reading-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 10px;
+}
+
+.passage-counter {
+    font-size: 10px;
+    color: var(--muted);
+
+    letter-spacing: 2px;
+
+    margin-bottom: 0;
+}
+
+.continue-button {
+    min-width: 200px;
+}
+
+.previous-button {
+    margin-top: 10px;
+    opacity: 0.65;
+
+    transition: 0.3s;
+}
+
+.previous-button:hover {
+    opacity: 1;
+    color: var(--champagne);
+}
+
+.reading-footer {
+    width: min(100%, 1050px);
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   FINAL PAGE
+===================================================== */
+
+#finalPage {
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+
+    padding: 18px;
+    padding-bottom: 32px;
+}
+
+.final-card {
+    width: min(100%, 620px);
+    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 36px);
+
+    text-align: center;
+
+    padding: clamp(22px, 4vh, 46px) clamp(24px, 5vw, 42px);
+
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.final-card .final-symbol {
+    font-size: clamp(22px, 4vh, 30px);
+    margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.final-card .eyebrow {
+    margin-bottom: clamp(6px, 1vh, 12px);
+}
+
+.final-card .decorative-line {
+    margin: clamp(8px, 1.6vh, 18px) 0;
+}
+
+.final-card .primary-button {
+    padding: clamp(12px, 1.8vh, 16px) clamp(22px, 4vw, 28px);
+}
+
+.final-title {
+    font-family: var(--serif);
+
+    font-size: clamp(34px, 7vh, 58px);
+
+    font-weight: 300;
+}
+
+.final-message {
+    font-family: var(--serif);
+
+    font-size: clamp(16px, 2.5vh, 21px);
+    line-height: 1.45;
+
+    color: var(--cream);
+
+    margin: clamp(7px, 1.2vh, 14px) auto;
+
+    max-width: 440px;
+}
+
+.final-quote {
+    font-family: var(--script);
+
+    font-size: clamp(22px, 4vh, 30px);
+
+    color: var(--champagne);
+
+    margin: clamp(12px, 2.4vh, 28px) 0;
+}
+
+.final-signature {
+    font-family: var(--serif);
+
+    font-size: clamp(15px, 2.2vh, 18px);
+
+    color: var(--muted);
+
+    margin-bottom: clamp(14px, 2.2vh, 24px);
+}
+
+.final-signature span {
+    display: block;
+
+    font-family: var(--script);
+
+    font-size: clamp(24px, 4vh, 30px);
+
+    color: var(--rose);
+
+    margin-top: clamp(5px, 1vh, 10px);
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 18px 15px;
+    }
+
+    .landing-card {
+        padding: 28px 22px;
+    }
+
+    .site-credit {
+        bottom: max(8px, env(safe-area-inset-bottom));
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .landing-top {
+        gap: 10px;
+    }
+
+    .top-label {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .landing-description {
+        font-size: 21px;
+    }
+
+    .reading-brand {
+        display: none;
+    }
+
+    .poem-container {
+        padding: 24px 12px 20px;
+    }
+
+    .poem-content {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        min-height: 0;
+        padding: 14px 12px;
+    }
+
+    .poem-paragraph.passage-left,
+    .poem-paragraph.passage-right {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .poem-paragraph.passage-right p.emphasis {
+        text-align: left;
+    }
+
+    .passage-separator {
+        width: 70%;
+        min-height: 0;
+        height: 22px;
+        flex-direction: row;
+        margin: 4px auto;
+    }
+
+    .passage-separator span {
+        width: auto;
+        height: 1px;
+        max-height: none;
+        flex: 1;
+    }
+
+    .poem-content p {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .poem-paragraph {
+        margin-bottom: 9px;
+    }
+
+    .poem-intro {
+        display: none;
+    }
+
+    .poem-title {
+        font-size: clamp(30px, 8.8vw, 42px);
+    }
+
+    .poem-subtitle {
+        font-size: 16px;
+        margin-top: 8px;
+    }
+
+    .poem-divider {
+        margin: 10px auto;
+    }
+
+    .reading-controls {
+        margin-top: 16px;
+    }
+
+    .passage-counter {
+        margin-bottom: 10px;
+    }
+
+    .previous-button {
+        margin-top: 12px;
+    }
+
+    .final-card {
+        padding: clamp(18px, 3.5vh, 34px) 22px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .final-message {
+        font-size: clamp(14px, 2.35vh, 18px);
+        line-height: 1.4;
+    }
+
+    .reading-footer {
+        font-size: 7px;
+        letter-spacing: 1px;
+        padding: 14px 0;
+    }
+}
+
+@media (min-width: 601px) and (max-height: 900px) {
+    .reading-header {
+        height: 64px;
+        flex: 0 0 64px;
+    }
+
+    .poem-container {
+        padding: 8px 20px;
+    }
+
+    .poem-intro {
+        font-size: 23px;
+        margin: 5px 0;
+    }
+
+    .poem-title {
+        font-size: clamp(34px, 5vw, 52px);
+    }
+
+    .poem-subtitle {
+        font-size: 17px;
+        margin-top: 4px;
+    }
+
+    .poem-divider {
+        margin: 7px auto;
+        font-size: 17px;
+    }
+
+    .poem-content {
+        padding: 4px 15px;
+        flex: 0 0 auto;
+    }
+
+    .poem-paragraph {
+        margin-bottom: 5px;
+    }
+
+    .poem-content p {
+        font-size: clamp(15px, 2.2vw, 19px);
+        line-height: 1.35;
+    }
+
+    .poem-content p.empty-line {
+        height: 4px;
+    }
+
+    .reading-controls {
+        margin-top: 7px;
+    }
+
+    .passage-counter {
+        margin-bottom: 6px;
+    }
+
+    .previous-button {
+        margin-top: 7px;
+    }
+
+    .reading-footer {
+        padding: 8px 0;
+        flex: 0 0 auto;
+    }
+}
+
+@media (min-width: 601px) and (max-height: 700px) {
+    .reading-header {
+        height: 52px;
+        flex-basis: 52px;
+    }
+
+    .poem-container {
+        padding: 4px 20px;
+    }
+
+    .poem-number {
+        font-size: 15px;
+    }
+
+    .poem-intro {
+        display: none;
+    }
+
+    .poem-title {
+        font-size: clamp(30px, 4.5vw, 44px);
+    }
+
+    .poem-subtitle {
+        font-size: 15px;
+        margin-top: 3px;
+    }
+
+    .poem-divider {
+        margin: 5px auto;
+        font-size: 15px;
+    }
+
+    .poem-content {
+        padding: 2px 15px;
+        flex: 0 0 auto;
+    }
+
+    .poem-paragraph {
+        margin-bottom: 3px;
+    }
+
+    .poem-content p {
+        font-size: clamp(14px, 2vw, 17px);
+        line-height: 1.28;
+    }
+
+    .poem-content p.empty-line {
+        height: 2px;
+    }
+
+    .reading-controls {
+        margin-top: 5px;
+    }
+
+    .passage-counter {
+        margin-bottom: 4px;
+    }
+
+    .continue-button {
+        padding: 11px 22px;
+    }
+
+    .previous-button {
+        margin-top: 5px;
+    }
+
+    .reading-footer {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .reading-header {
+        height: 64px;
+    }
+
+    .reading-header::before {
+        bottom: -6px;
+    }
+
+    .reading-brand span:not(.brand-ornament) {
+        display: none;
+    }
+
+    .reading-brand {
+        gap: 5px;
+        font-size: 8px;
+    }
+
+    .brand-ornament {
+        font-size: 10px;
+    }
+
+    .minimal-button {
+        padding: 8px 10px;
+    }
+
+    .minimal-button .home-label {
+        display: none;
+    }
+
+    .progress-label {
+        gap: 5px;
+        font-size: 9px;
+    }
+}
+
+@media (max-height: 760px) {
+    #poemPage {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .poem-container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .poem-intro {
+        margin: 8px 0;
+        font-size: 21px;
+    }
+
+    .poem-title {
+        font-size: clamp(34px, 7vw, 48px);
+    }
+
+    .poem-subtitle {
+        margin-top: 6px;
+        font-size: 17px;
+    }
+
+    .poem-divider {
+        margin: 12px auto;
+    }
+
+    .poem-content {
+        padding: 6px 10px;
+        flex: 0 0 auto;
+    }
+
+    .poem-paragraph {
+        margin-bottom: 7px;
+    }
+
+    .poem-content p {
+        font-size: clamp(16px, 2.8vw, 20px);
+        line-height: 1.45;
+    }
+
+    .poem-content p.empty-line {
+        height: 5px;
+    }
+
+    .reading-controls {
+        margin-top: 12px;
+    }
+
+    .passage-counter {
+        margin-bottom: 8px;
+    }
+
+    .previous-button {
+        margin-top: 10px;
+    }
+
+    .reading-footer {
+        padding: 12px 0;
+    }
+
+    #finalPage {
+        padding: 12px;
+    }
+
+    .final-card {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 18px 28px;
+    }
+
+    .final-card .final-symbol,
+    .final-card .eyebrow {
+        margin-bottom: 5px;
+    }
+
+    .final-card .decorative-line {
+        margin: 7px 0;
+    }
+
+    .final-title {
+        font-size: clamp(30px, 6.5vh, 46px);
+    }
+
+    .final-message {
+        font-size: clamp(14px, 2.2vh, 18px);
+        line-height: 1.35;
+        margin: 5px auto;
+    }
+
+    .final-quote {
+        font-size: clamp(20px, 3.6vh, 26px);
+        margin: 9px 0;
+    }
+
+    .final-signature {
+        font-size: clamp(13px, 2vh, 16px);
+        margin-bottom: 10px;
+    }
+
+    .final-signature span {
+        font-size: clamp(20px, 3.5vh, 26px);
+        margin-top: 3px;
+    }
+
+    .final-card .primary-button {
+        padding: 11px 22px;
+    }
+}
+
+@media (max-height: 620px) {
+    #poemPage {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .reading-header {
+        min-height: 48px;
+    }
+
+    .poem-container {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+    .poem-intro {
+        display: none;
+    }
+
+    .poem-title {
+        font-size: 32px;
+    }
+
+    .poem-subtitle {
+        font-size: 15px;
+    }
+
+    .poem-divider {
+        margin: 8px auto;
+    }
+
+    .poem-content {
+        padding: 4px 8px;
+        flex: 0 0 auto;
+    }
+
+    .poem-content p {
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .poem-paragraph {
+        margin-bottom: 5px;
+    }
+
+    .poem-content p.empty-line {
+        height: 3px;
+    }
+
+    .reading-controls {
+        margin-top: 8px;
+    }
+
+    .passage-counter {
+        margin-bottom: 6px;
+    }
+
+    .continue-button {
+        padding: 12px 22px;
+    }
+
+    .previous-button {
+        margin-top: 7px;
+    }
+
+    .reading-footer {
+        display: none;
+    }
+
+    #finalPage {
+        padding: 8px;
+    }
+
+    .site-credit {
+        bottom: 5px;
+        font-size: 7px;
+    }
+
+    .final-card {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        padding: 12px 24px;
+    }
+
+    .final-card .final-symbol,
+    .final-card .eyebrow,
+    .final-card .decorative-line {
+        display: none;
+    }
+
+    .final-title {
+        font-size: clamp(26px, 6vh, 38px);
+    }
+
+    .final-message {
+        font-size: clamp(12px, 2vh, 16px);
+        line-height: 1.25;
+        margin: 4px auto;
+    }
+
+    .final-quote {
+        font-size: clamp(18px, 3.2vh, 22px);
+        margin: 6px 0;
+    }
+
+    .final-signature {
+        font-size: clamp(12px, 1.8vh, 14px);
+        margin-bottom: 7px;
+    }
+
+    .final-signature span {
+        font-size: clamp(18px, 3vh, 22px);
+        margin-top: 2px;
+    }
+
+    .final-card .primary-button {
+        padding: 9px 18px;
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY / MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =====================================================
+   INDIVIDUAL POEM ATMOSPHERES
+===================================================== */
+
+body[data-theme="discovery"] .poem-number {
+    color: #dfc6a4;
+}
+
+body[data-theme="discovery"] #backgroundImage {
+    background:
+        radial-gradient(circle at 22% 18%, rgba(223,198,164,0.22), transparent 28%),
+        radial-gradient(circle at 78% 28%, rgba(193,138,156,0.24), transparent 32%),
+        radial-gradient(circle at 50% 86%, rgba(84,42,60,0.48), transparent 38%),
+        linear-gradient(145deg, #24151d, #100e12 68%);
+}
+
+body[data-theme="discovery"] .background-overlay {
+    background:
+        linear-gradient(120deg, rgba(12,9,13,0.52), rgba(50,25,37,0.32), rgba(10,10,15,0.72));
+}
+
+body[data-theme="discovery"] .glow-one {
+    background: #d9b68e;
+}
+
+body[data-theme="discovery"] .glow-two {
+    background: #9f5d78;
+}
+
+body[data-theme="discovery"] .poem-title {
+    color: #f5e9df;
+}
+
+body[data-theme="discovery"] .poem-divider {
+    color: #dfc6a4;
+}
+
+body[data-theme="healing"] .poem-number {
+    color: #d19aaf;
+}
+
+body[data-theme="healing"] #backgroundImage {
+    background:
+        radial-gradient(circle at 16% 72%, rgba(120,73,107,0.34), transparent 34%),
+        radial-gradient(circle at 82% 18%, rgba(193,138,156,0.26), transparent 30%),
+        radial-gradient(circle at 52% 52%, rgba(68,39,62,0.42), transparent 38%),
+        linear-gradient(150deg, #1a1019, #100d13 70%);
+}
+
+body[data-theme="healing"] .background-overlay {
+    background:
+        linear-gradient(125deg, rgba(15,10,16,0.65), rgba(45,24,45,0.36), rgba(10,10,15,0.74));
+}
+
+body[data-theme="healing"] .glow-one {
+    background: #8d6fa2;
+}
+
+body[data-theme="healing"] .glow-two {
+    background: #bd6688;
+}
+
+body[data-theme="healing"] .poem-title {
+    color: #f2dce5;
+}
+
+body[data-theme="healing"] .poem-divider {
+    color: #d19aaf;
+}
+
+body[data-theme="healing"] .poem-content p.emphasis {
+    color: #dba7bb;
+}
+
+body[data-theme="promise"] .poem-number {
+    color: #e5c58e;
+}
+
+body[data-theme="promise"] #backgroundImage {
+    background:
+        radial-gradient(circle at 50% 12%, rgba(229,197,142,0.24), transparent 30%),
+        radial-gradient(circle at 18% 70%, rgba(193,138,156,0.22), transparent 34%),
+        radial-gradient(circle at 84% 76%, rgba(118,65,53,0.32), transparent 35%),
+        linear-gradient(145deg, #251713, #100d12 72%);
+}
+
+body[data-theme="promise"] .background-overlay {
+    background:
+        linear-gradient(120deg, rgba(13,9,11,0.58), rgba(61,34,28,0.34), rgba(10,10,15,0.72));
+}
+
+body[data-theme="promise"] .glow-one {
+    background: #dfbd83;
+}
+
+body[data-theme="promise"] .glow-two {
+    background: #c57d91;
+}
+
+body[data-theme="promise"] .poem-title {
+    color: #fff0dc;
+}
+
+body[data-theme="promise"] .poem-divider {
+    color: #e5c58e;
+}
+
+body[data-theme="promise"] .poem-content p.emphasis {
+    color: #e5c58e;
+}
+
+body[data-theme="final"] .ambient-glow {
+    opacity: 0.3;
+}
+
+body[data-theme="discovery"] .poem-heading,
+body[data-theme="healing"] .poem-heading,
+body[data-theme="promise"] .poem-heading {
+    position: relative;
+}
+
+body[data-theme="discovery"] .poem-heading::before,
+body[data-theme="discovery"] .poem-heading::after,
+body[data-theme="healing"] .poem-heading::before,
+body[data-theme="healing"] .poem-heading::after,
+body[data-theme="promise"] .poem-heading::before,
+body[data-theme="promise"] .poem-heading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 12%;
+    height: 1px;
+    opacity: 0.5;
+}
+
+body[data-theme="discovery"] .poem-heading::before,
+body[data-theme="healing"] .poem-heading::before,
+body[data-theme="promise"] .poem-heading::before {
+    left: 2%;
+    background: linear-gradient(90deg, transparent, currentColor);
+}
+
+body[data-theme="discovery"] .poem-heading::after,
+body[data-theme="healing"] .poem-heading::after,
+body[data-theme="promise"] .poem-heading::after {
+    right: 2%;
+    background: linear-gradient(90deg, currentColor, transparent);
+}
+
+body[data-theme="discovery"] .poem-heading {
+    color: #dfc6a4;
+}
+
+body[data-theme="healing"] .poem-heading {
+    color: #d19aaf;
+}
+
+body[data-theme="promise"] .poem-heading {
+    color: #e5c58e;
+}
+
+body[data-poem="1"] .poem-heading::before,
+body[data-poem="1"] .poem-heading::after {
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(223,198,164,0.32);
+}
+
+body[data-poem="2"] .poem-heading::before,
+body[data-poem="2"] .poem-heading::after {
+    height: 2px;
+    opacity: 0.38;
+}
+
+body[data-poem="3"] .poem-heading::before,
+body[data-poem="3"] .poem-heading::after {
+    height: 2px;
+    opacity: 0.58;
+    box-shadow: 0 0 14px currentColor;
+}
+
+body[data-theme="discovery"] #poemPage,
+body[data-theme="healing"] #poemPage,
+body[data-theme="promise"] #poemPage {
+    background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.025), transparent 42%);
+}
+
+body[data-theme="discovery"] .poem-content,
+body[data-theme="healing"] .poem-content,
+body[data-theme="promise"] .poem-content {
+    border-radius: 26px;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.026),
+            rgba(255,255,255,0.008)
+        );
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.035),
+        0 24px 70px rgba(0,0,0,0.08);
+}
+
+body[data-theme="discovery"] .poem-content {
+    border: 1px solid rgba(223,198,164,0.12);
+}
+
+body[data-theme="healing"] .poem-content {
+    border: 1px solid rgba(193,138,156,0.13);
+}
+
+body[data-theme="promise"] .poem-content {
+    border: 1px solid rgba(229,197,142,0.14);
+}
+
+body[data-theme="discovery"] .passage-separator span {
+    background: linear-gradient(transparent, rgba(223,198,164,0.68), transparent);
+}
+
+body[data-theme="healing"] .passage-separator {
+    color: #d19aaf;
+}
+
+body[data-theme="healing"] .passage-separator span {
+    background: linear-gradient(transparent, rgba(209,154,175,0.68), transparent);
+}
+
+body[data-theme="promise"] .passage-separator {
+    color: #e5c58e;
+}
+
+body[data-theme="promise"] .passage-separator span {
+    background: linear-gradient(transparent, rgba(229,197,142,0.68), transparent);
+}
+
+body[data-theme="discovery"] .reading-header,
+body[data-theme="healing"] .reading-header,
+body[data-theme="promise"] .reading-header {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Passage transition */
+
+.poem-content {
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+}
+
+
+/* Better glass on smaller screens */
+
+@supports not (backdrop-filter: blur(20px)) {
+
+    .glass {
+        background: rgba(35, 24, 31, 0.96);
+    }
+
+}

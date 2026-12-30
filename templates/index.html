@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#100e12">
+
+    <title>A Little Something For Muigai</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/stlyle.css') }}">
+</head>
+
+<body>
+
+    <!-- BACKGROUND IMAGE -->
+
+    <div id="backgroundImage"></div>
+    <div class="background-overlay"></div>
+
+    <!-- FLOATING DECORATION -->
+
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <div id="particles"></div>
+
+
+    <!-- ==================================================
+         LANDING PAGE
+    =================================================== -->
+
+    <main id="landingPage" class="screen active">
+
+        <div class="landing-top">
+            <span class="top-label">A PERSONAL LITTLE WORLD</span>
+
+            <span class="top-line"></span>
+
+            <span class="top-label">MADE WITH INTENTION</span>
+        </div>
+
+
+        <section class="landing-card glass">
+
+            <div class="landing-symbol">✦</div>
+
+            <p class="eyebrow">SOMETHING FROM MY HEART</p>
+
+            <h1 class="landing-title">
+                For You,
+                <span>Muigai.</span>
+            </h1>
+
+            <div class="decorative-line">
+                <span></span>
+                <i>♡</i>
+                <span></span>
+            </div>
+
+            <p class="landing-description">
+                Some feelings are too beautiful to leave
+                unspoken, and some people deserve more
+                than ordinary words.
+            </p>
+
+            <p class="landing-message">
+                So I made you a little place in my world.
+                A few thoughts, a few feelings, and
+                pieces of a heart trying to find
+                the right words for you.
+            </p>
+
+
+            <button id="beginButton"
+                    class="primary-button">
+
+                <span>Enter My Little World</span>
+
+                <span class="button-arrow">→</span>
+
+            </button>
+
+            <p class="landing-footer">
+                TAKE YOUR TIME. THERE IS NO RUSH.
+            </p>
+
+        </section>
+
+
+        <div class="landing-bottom">
+            <span>THREE PIECES</span>
+            <span class="bottom-heart">♡</span>
+            <span>ONE HEART</span>
+        </div>
+
+    </main>
+
+
+
+    <!-- ==================================================
+         POEM READING PAGE
+    =================================================== -->
+
+    <main id="poemPage" class="screen">
+
+        <header class="reading-header">
+
+            <button id="homeButton"
+                    class="minimal-button"
+                    aria-label="Return home">
+
+                <span class="home-heart" aria-hidden="true">♡</span>
+                <span class="home-label">HOME</span>
+
+            </button>
+
+            <div class="reading-brand">
+                <span class="brand-ornament">✦</span>
+                <span>A LITTLE SOMETHING FOR MUIGAI</span>
+                <span class="brand-ornament">✦</span>
+            </div>
+
+            <div class="progress-label" id="progressLabel">
+                <span>01</span>
+                <i>/</i>
+                <span>03</span>
+            </div>
+
+        </header>
+
+
+        <!-- PROGRESS BAR -->
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+
+        <section class="poem-container">
+
+            <div class="poem-heading">
+
+                <span id="poemNumber"
+                      class="poem-number">
+                    I
+                </span>
+
+                <p id="poemIntro"
+                   class="poem-intro">
+                </p>
+
+                <h1 id="poemTitle"
+                    class="poem-title">
+                </h1>
+
+                <p id="poemSubtitle"
+                   class="poem-subtitle">
+                </p>
+
+                <div class="poem-divider">
+                    ✧
+                </div>
+
+            </div>
+
+
+            <!-- INDIVIDUAL POEM PASSAGES -->
+
+            <article id="poemContent"
+                     class="poem-content">
+
+            </article>
+
+
+            <!-- CONTINUE BUTTON -->
+
+            <div class="reading-controls">
+
+                <button id="continueButton"
+                        class="continue-button">
+
+                    <span id="continueText">
+                        Continue reading
+                    </span>
+
+                    <span>↓</span>
+
+                </button>
+
+                <p id="passageCounter"
+                   class="passage-counter">
+                </p>
+
+            </div>
+
+
+            <button id="previousButton"
+                    class="previous-button">
+
+                ← Previous passage
+
+            </button>
+
+        </section>
+
+
+        <footer class="reading-footer">
+
+            <span>READ WITH YOUR HEART</span>
+
+            <span>♡</span>
+
+            <span>TAKE YOUR TIME</span>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- ==================================================
+         FINAL PAGE
+    =================================================== -->
+
+    <main id="finalPage" class="screen">
+
+        <section class="final-card glass">
+
+            <div class="final-symbol">♡</div>
+
+            <p class="eyebrow">
+                AND BEFORE YOU GO...
+            </p>
+
+            <h1 class="final-title">
+                One last thing,
+                <span>Muigai.</span>
+            </h1>
+
+            <div class="decorative-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+
+            <p class="final-message">
+                I hope these words have given you
+                even a glimpse of how beautifully
+                I see you.
+            </p>
+
+            <p class="final-message">
+                You don't have to have all the answers.
+                You don't have to rush anything.
+                Just know that somewhere in this world,
+                there is someone who genuinely
+                enjoys having you in it.
+            </p>
+
+            <p class="final-quote">
+                "Some people are not just met.
+                They are felt."
+            </p>
+
+            <p class="final-signature">
+                With sincerity,
+                <span>Someone who sees you. ♡</span>
+            </p>
+
+            <button id="replayButton"
+                    class="primary-button">
+
+                Read it all again ↻
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer class="site-credit" aria-label="Application credit">
+        <span aria-hidden="true">♡</span>
+        <span>Developed by Makokha</span>
+        <span aria-hidden="true">♡</span>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}">
+    </script>
+
+</body>
+</html>
